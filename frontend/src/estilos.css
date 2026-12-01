@@ -31,3 +31,6 @@ th { background:#e8edf3; }
 .fila { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
 .tarjeta { background:#fff; border:1px solid var(--borde); border-radius:8px; padding:1rem; margin:.75rem 0; }
 @media (max-width:600px) { main { padding:.75rem; } form { max-width:100%; } }
+/* Hallazgo de la segunda iteracion: Safari ignora min-height en el select nativo (quedaba bajo 44 px).
+   Se quita la apariencia nativa y se dibuja la flecha para mantener el control reconocible. */
+select { -webkit-appearance:none; appearance:none; height:44px; padding-right:2.25rem; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23333' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .75rem center; }

@@ -14,20 +14,20 @@ async function api(ruta, { metodo = 'GET', cuerpo, form } = {}) {
 }
 
 const MENSAJES = {
-  'Credenciales invalidas': 'Usuario o contraseña incorrectos.',
-  'La contrasena no cumple la politica': 'La contraseña debe tener al menos 12 caracteres, con mayúscula, minúscula, número y símbolo.',
+  'Credenciales inválidas': 'Usuario o contraseña incorrectos.',
+  'La contraseña no cumple la política': 'La contraseña debe tener al menos 12 caracteres, con mayúscula, minúscula, número y símbolo.',
   'Usuario ya existe': 'Ese nombre de usuario ya está en uso.',
-  'Correo invalido': 'Ingrese un correo válido, por ejemplo nombre@empresa.cl.',
-  'Usuario invalido': 'El usuario solo puede tener letras, números, punto, guion y guion bajo.',
+  'Correo inválido': 'Ingrese un correo válido, por ejemplo nombre@empresa.cl.',
+  'Usuario inválido': 'El usuario solo puede tener letras, números, punto, guion y guion bajo.',
   'Correo ya asociado a otra productora': 'Ese correo ya está asociado a otra productora.',
-  'Datos de cliente invalidos': 'Revise los datos del cliente: el nombre solo admite letras, números y signos básicos, y el RUT debe tener un dígito verificador válido (por ejemplo 12.345.678-5).',
-  'Datos de evento invalidos': 'Revise los datos del evento: fecha, recinto y aforo (número entero mayor que cero) son obligatorios.',
-  'Monto invalido': 'El monto debe ser un número entero de pesos mayor que cero, sin puntos ni decimales.',
+  'Datos de cliente inválidos': 'Revise los datos del cliente: el nombre solo admite letras, números y signos básicos, y el RUT debe tener un dígito verificador válido (por ejemplo 12.345.678-5).',
+  'Datos de evento inválidos': 'Revise los datos del evento: fecha, recinto y aforo (número entero mayor que cero) son obligatorios.',
+  'Monto inválido': 'El monto debe ser un número entero de pesos mayor que cero, sin puntos ni decimales.',
   'Formato no permitido': 'Formato no permitido. Solo se aceptan archivos PDF.',
   'El evento ya tiene ese documento': 'Este evento ya tiene ese documento adjunto.',
   'El evento no tiene contrato adjunto': 'Para confirmar el evento primero adjunte el contrato en PDF.',
   'Recinto ocupado en esa fecha': 'Ya hay otro evento confirmado en ese recinto y esa fecha.',
-  'Evento sin cotizacion': 'Adjunte primero la cotización en PDF para generar el enlace.',
+  'Evento sin cotización': 'Adjunte primero la cotización en PDF para generar el enlace.',
   'Solo administradores': 'Esta acción es solo para administradores.',
 };
 const amable = (e) => MENSAJES[e.message] || e.message;
@@ -360,7 +360,8 @@ export default function App() {
 
   return (
     <>
-      <a className="saltar" href="#contenido">Saltar al contenido</a>
+      {/* INC-15: tabIndex explicito para que Safari incluya el enlace en el orden de tabulacion */}
+      <a className="saltar" href="#contenido" tabIndex={0}>Saltar al contenido</a>
       <header className="top">
         <h1>Tramoya{productora ? ` · ${productora.nombre}` : ''}</h1>
         {usuario && productora && (

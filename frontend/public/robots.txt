@@ -1,0 +1,3 @@
+# Solo la pantalla de inicio de sesion es publica; los datos estan detras de la autenticacion
+User-agent: *
+Allow: /
