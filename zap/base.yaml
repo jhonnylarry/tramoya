@@ -1,0 +1,35 @@
+# Escaneo base: recorre la aplicacion sin sesion y solo observa (escaneo pasivo, sin ataques).
+env:
+  contexts:
+    - name: tramoya
+      urls: ["${ZAP_BASE}"]
+      includePaths: ["${ZAP_BASE}.*"]
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+  - type: requestor
+    requests:
+      - url: "${ZAP_BASE}/api/health"
+      - url: "${ZAP_BASE}/api/auth/login"
+        method: POST
+        headers: ["Content-Type: application/json"]
+        data: '{"usuario":"nadie","password":"incorrecta"}'
+  - type: spider
+    parameters:
+      context: tramoya
+      maxDuration: 2
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: "${ZAP_SALIDA}"
+      reportFile: zap_base
+      reportTitle: "Tramoya - escaneo base ZAP"
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: "${ZAP_SALIDA}"
+      reportFile: zap_base

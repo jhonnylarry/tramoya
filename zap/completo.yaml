@@ -1,0 +1,78 @@
+# Escaneo completo: con sesion iniciada (token JWT en cada solicitud), recorre la API y la ataca (escaneo activo).
+# Solo contra un entorno local con datos sinteticos. Cierre de sesion excluido para no revocar el token.
+env:
+  contexts:
+    - name: tramoya
+      urls: ["${ZAP_BASE}"]
+      includePaths: ["${ZAP_BASE}.*"]
+      excludePaths: ["${ZAP_BASE}/api/auth/logout.*"]
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+  - type: replacer
+    rules:
+      - description: "Token JWT de la sesion de prueba"
+        matchType: req_header
+        matchString: Authorization
+        matchRegex: false
+        replacementString: "Bearer ${ZAP_TOKEN}"
+  - type: requestor
+    requests:
+      - url: "${ZAP_BASE}/api/health"
+      - url: "${ZAP_BASE}/api/auth/login"
+        method: POST
+        headers: ["Content-Type: application/json"]
+        data: '{"usuario":"zap","password":"incorrecta"}'
+      - url: "${ZAP_BASE}/api/auth/register"
+        method: POST
+        headers: ["Content-Type: application/json"]
+        data: '{"usuario":"nuevo","password":"Clave-Segura-2026!","correo":"nuevo@x.cl"}'
+      - url: "${ZAP_BASE}/api/productoras"
+      - url: "${ZAP_BASE}/api/productoras/${ZAP_PID}/usuarios"
+      - url: "${ZAP_BASE}/api/productoras/${ZAP_PID}/clientes?pagina=1&buscar=Cliente"
+      - url: "${ZAP_BASE}/api/productoras/${ZAP_PID}/clientes"
+        method: POST
+        headers: ["Content-Type: application/json"]
+        data: '{"tipo":"persona","rut":"11.111.111-1","nombre":"Persona Prueba","correo":"p@x.cl"}'
+      - url: "${ZAP_BASE}/api/clientes/${ZAP_CID}"
+        method: PUT
+        headers: ["Content-Type: application/json"]
+        data: '{"tipo":"empresa","rut":"76.086.428-5","nombre":"Cliente Editado"}'
+      - url: "${ZAP_BASE}/api/clientes/${ZAP_CID}/eventos"
+      - url: "${ZAP_BASE}/api/eventos"
+        method: POST
+        headers: ["Content-Type: application/json"]
+        data: '{"cliente_id":${ZAP_CID},"titulo":"Concierto","fecha_evento":"2027-05-01","recinto":"Teatro","aforo":300,"monto":2500000}'
+      - url: "${ZAP_BASE}/api/eventos/${ZAP_EID}/confirmar"
+        method: POST
+      - url: "${ZAP_BASE}/api/eventos/${ZAP_EID}/compartir"
+        method: POST
+      - url: "${ZAP_BASE}/api/documentos/${ZAP_DID}"
+      - url: "${ZAP_BASE}/api/cotizacion/${ZAP_ENLACE}"
+      - url: "${ZAP_BASE}/api/productoras/${ZAP_PID}/auditoria"
+  - type: spider
+    parameters:
+      context: tramoya
+      maxDuration: 2
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: activeScan
+    parameters:
+      context: tramoya
+      maxScanDurationInMins: 12
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: "${ZAP_SALIDA}"
+      reportFile: zap_completo
+      reportTitle: "Tramoya - escaneo completo ZAP"
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: "${ZAP_SALIDA}"
+      reportFile: zap_completo

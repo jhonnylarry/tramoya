@@ -1,0 +1,7 @@
+# Configuracion de gitleaks: reglas por defecto y una excepcion revisada a mano.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Identificadores UUID de issues de SonarQube en la evidencia; no son claves (falso positivo revisado)"
+paths = ['''evidencia/sonarqube_issues\.json''']

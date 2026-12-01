@@ -1,0 +1,149 @@
+# Pipeline de calidad y seguridad de Tramoya. Se ejecuta en cada push y pull request a main.
+# Cada trabajo es un control automatizado con su umbral; si el umbral no se cumple, el trabajo falla y bloquea la integracion.
+name: calidad-y-seguridad
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Lint y pruebas unitarias (ESLint + Jest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Analisis estatico con reglas de seguridad (ESLint)
+        run: npx eslint src
+      - name: Pruebas unitarias, de reglas de negocio y de seguridad (umbral de cobertura 80 %)
+        run: npx jest --coverage --coverageThreshold='{"global":{"lines":80}}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cobertura
+          path: coverage/
+
+  dependencias:
+    name: Dependencias (npm audit + Trivy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vulnerabilidades altas o criticas en dependencias de produccion
+        run: npm audit --omit=dev --audit-level=high
+      - name: Trivy sobre dependencias y Dockerfile (reporte)
+        if: always()
+        run: |
+          docker run --rm -v "$PWD:/src" aquasec/trivy:0.76.2 fs --scanners vuln,misconfig \
+            --skip-dirs node_modules --skip-dirs frontend/node_modules --skip-dirs evidencia /src
+
+  secretos:
+    name: Secretos en el historial (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Instalar gitleaks 8.30.1
+        run: curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar xz gitleaks
+      - name: Buscar secretos
+        run: ./gitleaks git . --redact --config .gitleaks.toml -v
+
+  e2e:
+    name: Extremo a extremo y accesibilidad (${{ matrix.motor }})
+    needs: pruebas
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        motor: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: cd frontend && npm ci && npm run build
+      - run: npx playwright install --with-deps ${{ matrix.motor }}
+      - name: Levantar Tramoya
+        run: |
+          PORT=3000 JWT_SECRET=$(openssl rand -hex 32) DOCS_KEY=$(openssl rand -hex 32) node src/server.js &
+          for _ in $(seq 1 60); do curl -sf http://127.0.0.1:3000/api/health && break; sleep 0.5; done
+      - name: Pruebas Playwright + axe-core
+        run: BASE=http://127.0.0.1:3000 MOTOR=${{ matrix.motor }} node e2e/e2e.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-${{ matrix.motor }}
+          path: |
+            evidencia/e2e_resultados*.json
+            evidencia/capturas/
+
+  contenedor:
+    name: Imagen Docker (construccion + Trivy)
+    needs: pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t tramoya:ci .
+      - name: La imagen arranca y corre sin privilegios
+        run: |
+          docker run -d --name tramoya -p 3000:3000 -e JWT_SECRET="$(openssl rand -hex 32)" -e DOCS_KEY="$(openssl rand -hex 32)" tramoya:ci
+          for _ in $(seq 1 60); do curl -sf http://127.0.0.1:3000/api/health && break; sleep 0.5; done
+          test "$(docker exec tramoya id -u)" != "0"
+      - name: Trivy sobre la imagen (bloquea con vulnerabilidades criticas)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.76.2 image \
+            --severity HIGH,CRITICAL tramoya:ci
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.76.2 image \
+            --severity CRITICAL --exit-code 1 tramoya:ci
+
+  dast:
+    name: Analisis dinamico (ZAP con sesion iniciada)
+    needs: pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: cd frontend && npm ci && npm run build
+      - name: Levantar Tramoya y preparar datos sinteticos
+        run: |
+          PORT=3100 JWT_SECRET=$(openssl rand -hex 32) DOCS_KEY=$(openssl rand -hex 32) node src/server.js &
+          for _ in $(seq 1 60); do curl -sf http://127.0.0.1:3100/api/health && break; sleep 0.5; done
+          node zap/preparar.js http://127.0.0.1:3100 | sed 's/^export //' >> "$GITHUB_ENV"
+      - name: Escaneo activo con ZAP
+        run: |
+          mkdir -p evidencia/zap && chmod -R 777 evidencia/zap
+          docker run --rm --network host -v "$PWD:/zap/wrk:rw" \
+            -e ZAP_BASE=http://127.0.0.1:3100 -e ZAP_SALIDA=/zap/wrk/evidencia/zap \
+            -e ZAP_TOKEN -e ZAP_PID -e ZAP_CID -e ZAP_EID -e ZAP_DID -e ZAP_ENLACE \
+            ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -autorun /zap/wrk/zap/completo.yaml
+      - name: Umbral (bloquea con alertas de riesgo alto)
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          d = json.load(open('evidencia/zap/zap_completo.json'))
+          alertas = [a for s in d['site'] for a in s['alerts']]
+          altas = [a['alert'] for a in alertas if a['riskcode'] == '3']
+          for a in alertas: print(a['riskdesc'], '-', a['alert'])
+          sys.exit(1 if altas else 0)
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zap
+          path: evidencia/zap/
