@@ -127,4 +127,6 @@ const reg = (id, ok, det) => { res.push({ id, ok, det }); console.log(`${ok ? 'P
   await browser.close();
   fs.writeFileSync(`evidencia/e2e_resultados${SUF}.json`, JSON.stringify(res, null, 2));
   console.log(`\nTotal: ${res.length} | Pasaron: ${res.filter((r) => r.ok).length} | Fallaron: ${res.filter((r) => !r.ok).length}`);
+  // Codigo de salida distinto de cero si algun caso falla, para que el pipeline lo detecte
+  if (res.some((r) => !r.ok)) process.exitCode = 1;
 })().catch((e) => { console.error('ERROR e2e:', e.message); process.exit(1); });
