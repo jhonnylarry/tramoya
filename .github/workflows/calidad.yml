@@ -147,3 +147,68 @@ jobs:
         with:
           name: zap
           path: evidencia/zap/
+
+  sonarqube:
+    name: Analisis estatico (SonarQube Community)
+    needs: pruebas
+    runs-on: ubuntu-latest
+    services:
+      sonarqube:
+        image: sonarqube:community
+        ports:
+          - 9000:9000
+        env:
+          SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Cobertura de la API para SonarQube
+        run: npx jest --coverage
+      - name: Esperar SonarQube y crear un token de un solo uso
+        run: |
+          for _ in $(seq 1 90); do curl -s http://localhost:9000/api/system/status | grep -q '"status":"UP"' && break; sleep 5; done
+          CLAVE=$(openssl rand -hex 16)Aa1!
+          curl -s -u admin:admin -X POST "http://localhost:9000/api/users/change_password" \
+            --data-urlencode login=admin --data-urlencode previousPassword=admin --data-urlencode "password=$CLAVE"
+          TOKEN=$(curl -s -u "admin:$CLAVE" -X POST "http://localhost:9000/api/user_tokens/generate" -d name=ci | python3 -c "import sys,json;print(json.load(sys.stdin)['token'])")
+          echo "::add-mask::$TOKEN"
+          echo "SONAR_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+      - name: Analisis con sonar-scanner
+        run: |
+          docker run --rm --network host -e SONAR_HOST_URL=http://localhost:9000 -e SONAR_TOKEN \
+            -v "$PWD:/usr/src" sonarsource/sonar-scanner-cli:latest
+      - name: Resultados y puerta de calidad
+        run: |
+          mkdir -p evidencia/sonarqube
+          TAREA=$(grep ceTaskId .scannerwork/report-task.txt | cut -d= -f2)
+          for _ in $(seq 1 60); do curl -s -u "$SONAR_TOKEN:" "http://localhost:9000/api/ce/task?id=$TAREA" | grep -q '"status":"SUCCESS"' && break; sleep 5; done
+          curl -s -u "$SONAR_TOKEN:" "http://localhost:9000/api/server/version" > evidencia/sonarqube/version.txt
+          curl -s -u "$SONAR_TOKEN:" "http://localhost:9000/api/measures/component?component=tramoya&metricKeys=security_rating,reliability_rating,sqale_rating,vulnerabilities,bugs,code_smells,security_hotspots,coverage,duplicated_lines_density,ncloc" > evidencia/sonarqube/medidas.json
+          curl -s -u "$SONAR_TOKEN:" "http://localhost:9000/api/issues/search?componentKeys=tramoya&ps=500" > evidencia/sonarqube/issues.json
+          curl -s -u "$SONAR_TOKEN:" "http://localhost:9000/api/hotspots/search?projectKey=tramoya&ps=500" > evidencia/sonarqube/hotspots.json
+          curl -s -u "$SONAR_TOKEN:" "http://localhost:9000/api/qualitygates/project_status?projectKey=tramoya" > evidencia/sonarqube/puerta.json
+          python3 - <<'PY'
+          import json
+          m = {x['metric']: x['value'] for x in json.load(open('evidencia/sonarqube/medidas.json'))['component']['measures']}
+          letra = lambda v: 'ABCDE'[int(float(v)) - 1]
+          print('SonarQube', open('evidencia/sonarqube/version.txt').read())
+          print('Seguridad', letra(m['security_rating']), '| Fiabilidad', letra(m['reliability_rating']), '| Mantenibilidad', letra(m['sqale_rating']))
+          print('Vulnerabilidades', m['vulnerabilities'], '| Bugs', m['bugs'], '| Code smells', m['code_smells'], '| Hotspots', m['security_hotspots'])
+          print('Cobertura', m.get('coverage'), '% | Duplicacion', m['duplicated_lines_density'], '% | Lineas', m['ncloc'])
+          for i in json.load(open('evidencia/sonarqube/issues.json'))['issues']:
+              print('-', i['severity'], i['type'], i['component'].split(':')[-1], i.get('line'), i['rule'], i['message'][:100])
+          puerta = json.load(open('evidencia/sonarqube/puerta.json'))['projectStatus']['status']
+          print('Puerta de calidad:', puerta)
+          PY
+          python3 -c "import json,sys; sys.exit(0 if json.load(open('evidencia/sonarqube/puerta.json'))['projectStatus']['status']=='OK' else 1)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sonarqube
+          path: evidencia/sonarqube/
