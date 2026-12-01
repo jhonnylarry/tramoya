@@ -1,0 +1,30 @@
+Verificacion INC-03 (NFR-SEG-1), 01-12-2026 17:18. Certificado autofirmado de prueba (openssl, CN=localhost), servidor con TLS_CERT y TLS_KEY.
+$ cat salida_servidor
+Tramoya escuchando en HTTPS 3443
+$ curl -skI https://localhost:3443/api/health
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self';form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self'
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Origin-Agent-Cluster: ?1
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-DNS-Prefetch-Control: off
+X-Download-Options: noopen
+X-Frame-Options: SAMEORIGIN
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+Content-Type: application/json; charset=utf-8
+Content-Length: 11
+ETag: W/"b-Ai2R8hgEarLmHKwesT1qcY913ys"
+Date: Tue, 01 Dec 2026 20:18:09 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+$ curl -sv https://localhost:3443/api/health (protocolo negociado)
+* ALPN: curl offers h2,http/1.1
+* SSL connection using TLSv1.3 / AEAD-AES256-GCM-SHA384 / [blank] / UNDEF
+* ALPN: server accepted http/1.1
+$ curl -sI http://localhost:3443/api/health (HTTP plano contra el puerto TLS)
+Rechazado: el puerto solo acepta TLS (codigo curl 52)

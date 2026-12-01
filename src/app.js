@@ -38,7 +38,10 @@ function crearApp({
   app.use(cors({ origin: origenes ? origenes.split(',').map((o) => o.trim()) : false }));
   app.use(express.json({ limit: '100kb' }));
   fs.mkdirSync(storageDir, { recursive: true });
-  const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } });
+  // Tope de 8 MB (SonarQube S5693): el archivo se procesa en memoria para cifrarlo, asi que un tope alto multiplica
+  // el consumo de RAM con subidas simultaneas. Un contrato o cotizacion en PDF pesa bastante menos (CP-29 usa 5 MB).
+  const MAX_ARCHIVO = 8000000;
+  const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_ARCHIVO, files: 1 } });
 
   const audit = (productoraId, usuarioId, accion, objeto, objetoId) =>
     db.prepare('INSERT INTO auditoria (productora_id, usuario_id, accion, objeto, objeto_id, fecha) VALUES (?,?,?,?,?,?)')
@@ -371,6 +374,7 @@ function crearApp({
   app.get('/api/health', (req, res) => res.json({ ok: true }));
 
   app.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
+    if (err instanceof multer.MulterError && err.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ error: 'El archivo supera el máximo de 8 MB' });
     if (err instanceof multer.MulterError) return res.status(400).json({ error: 'Archivo inválido' });
     res.status(500).json({ error: 'Error interno' });
   });

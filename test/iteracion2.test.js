@@ -1,4 +1,4 @@
-// Pruebas de regresion de la segunda iteracion: una por cada incidente corregido (CP-38 a CP-46)
+// Pruebas de regresion de la segunda iteracion: una por cada incidente corregido (CP-38 a CP-47)
 process.env.JWT_SECRET = 'clave-de-pruebas-jest-' + require('crypto').randomBytes(16).toString('hex');
 process.env.DOCS_KEY = require('crypto').randomBytes(32).toString('hex');
 const request = require('supertest');
@@ -125,5 +125,14 @@ describe('Segunda iteracion: regresion de incidentes corregidos', () => {
   test('CP-46 INC-12 los mensajes de error de la API estan en espanol correcto', async () => {
     const r = await request(app).post('/api/auth/login').send({ usuario: 'nadie', password: 'x' });
     expect(r.body.error).toBe('Credenciales inválidas');
+  });
+
+  test('CP-47 S5693 un archivo sobre 8 MB se rechaza con 413 y no queda guardado', async () => {
+    const { t, eid } = await eventoConCotizacion();
+    const grande = Buffer.concat([Buffer.from('%PDF-1.4 '), Buffer.alloc(8000001, 0x20)]);
+    const r = await request(app).post(`/api/eventos/${eid}/documentos`).set(auth(t)).field('tipo', 'contrato').attach('archivo', grande, 'contrato.pdf');
+    expect(r.status).toBe(413);
+    expect(r.body.error).toBe('El archivo supera el máximo de 8 MB');
+    expect(db.prepare("SELECT COUNT(*) n FROM documentos WHERE tipo='contrato'").get().n).toBe(0);
   });
 });

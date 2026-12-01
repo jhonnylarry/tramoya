@@ -1,20 +1,33 @@
   console.log
-    CP-40 tiempo con correo de 95.003 caracteres (ms): 16
+    CP-40 tiempo con correo de 95.003 caracteres (ms): 9
 
       at Object.log (test/iteracion2.test.js:60:13)
 
   console.log
-    NF-10 tiempo respaldo+restauracion (ms): 23 | filas antes: [ 1, 1, 1, 1, 1 ]
+    NF-10 tiempo respaldo+restauracion (ms): 3 | filas antes: [ 1, 1, 1, 1, 1 ]
 
       at Object.log (test/respaldo.test.js:33:11)
 
   console.log
-    CP-29 tiempo de subida (ms): 20
+    CP-29 tiempo de subida (ms): 38
 
       at Object.log (test/tramoya.test.js:336:13)
 
+----------------|---------|----------|---------|---------|-------------------------------------
+File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                   
+----------------|---------|----------|---------|---------|-------------------------------------
+All files       |   87.28 |    76.53 |   91.22 |   94.86 |                                     
+ scripts        |   88.23 |       50 |     100 |   90.32 |                                     
+  respaldo.js   |   88.23 |       50 |     100 |   90.32 | 43-45                               
+ src            |   87.19 |    77.52 |   90.56 |   95.33 |                                     
+  app.js        |   85.94 |     75.9 |   86.84 |    94.9 | 128,142-143,147-148,163-168,378-379 
+  cifrado.js    |   91.66 |       75 |     100 |   91.66 | 7                                   
+  db.js         |     100 |        0 |     100 |     100 | 3                                   
+  eventos.js    |     100 |      100 |     100 |     100 |                                     
+  validacion.js |   92.59 |    85.71 |     100 |     100 | 4,15,30,40                          
+----------------|---------|----------|---------|---------|-------------------------------------
 Test Suites: 3 passed, 3 total
-Tests:       48 passed, 48 total
+Tests:       49 passed, 49 total
 Snapshots:   0 total
-Time:        14.34 s
+Time:        7.898 s
 Ran all test suites.
