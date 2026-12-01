@@ -4,7 +4,7 @@ useDefault = true
 
 [[allowlists]]
 description = "Identificadores UUID de issues de SonarQube en la evidencia; no son claves (falso positivo revisado)"
-paths = ['''evidencia/sonarqube_issues\.json''']
+paths = ['''evidencia/sonarqube_issues\.json''', '''evidencia/sonarqube/issues\.json''']
 
 [[allowlists]]
 description = "curl -u con la variable de entorno SONAR_TOKEN (token efimero enmascarado del job de CI); no es un secreto literal (falso positivo revisado)"
