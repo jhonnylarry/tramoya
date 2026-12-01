@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Pipeline DevSecOps de Tramoya</title>
+<style>
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#fff; color:#1b1b1b; }
+  .lienzo { width:1600px; padding:28px 32px; box-sizing:border-box; }
+  h1 { font-size:26px; margin:0 0 4px; } .sub { font-size:15px; color:#444; margin-bottom:22px; }
+  .fila { display:flex; align-items:stretch; gap:14px; }
+  .etapa { border:2px solid #0b4f9c; border-radius:10px; padding:12px 14px; background:#f3f7fc; }
+  .etapa h2 { font-size:16px; margin:0 0 8px; color:#0b4f9c; }
+  .flecha { align-self:center; font-size:34px; color:#0b4f9c; }
+  .control { background:#fff; border:1px solid #9bb5d6; border-radius:8px; padding:8px 10px; margin-bottom:8px; font-size:13px; line-height:1.35; }
+  .control b { font-size:14px; } .umbral { color:#7a2e00; } .norma { display:block; margin-top:4px; color:#1d5e20; font-size:12px; }
+  .col { display:flex; flex-direction:column; gap:0; }
+  .puerta { border-color:#7a2e00; background:#fff5ec; } .puerta h2 { color:#7a2e00; }
+  .periodico { margin-top:18px; border:2px dashed #555; border-radius:10px; padding:12px 14px; }
+  .periodico h2 { font-size:16px; margin:0 0 8px; }
+  .grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
+  .leyenda { margin-top:14px; font-size:12.5px; color:#333; }
+</style></head><body><div class="lienzo">
+<h1>Pipeline DevSecOps de Tramoya: controles automatizados y su fundamento normativo</h1>
+<div class="sub">GitHub Actions (.github/workflows/calidad.yml), se ejecuta en cada push y pull request a main. Cada control tiene un umbral; si no se cumple, el trabajo falla y bloquea la integración.</div>
+<div class="fila">
+  <div class="etapa" style="width:170px"><h2>1. Cambio</h2>
+    <div class="control"><b>Push / pull request</b><br>Código, pruebas y configuración versionados en Git.<span class="norma">ISO 27001 A.8.32 gestión de cambios · A.8.4 acceso al código fuente</span></div>
+    <div class="control"><b>Entorno efímero</b><br>Máquina limpia por trabajo; datos sintéticos.<span class="norma">Ley 21.719: sin datos personales reales en pruebas · ISO 27001 A.8.33</span></div>
+  </div>
+  <div class="flecha">➜</div>
+  <div class="etapa" style="width:230px"><h2>2. Pruebas</h2>
+    <div class="control"><b>ESLint + reglas de seguridad</b><br>Análisis estático rápido de la API.<span class="norma">OWASP Top 10 A03 inyección · ISO 25010 mantenibilidad</span></div>
+    <div class="control"><b>Jest + Supertest (48 casos)</b><br>Funcionales, reglas de negocio y regresión de seguridad CP-38 a CP-46.<br><span class="umbral">Umbral: 100 % aprobados, cobertura ≥ 80 %</span><span class="norma">ISO/IEC 29119 · ISO 25010 adecuación funcional · Ley 21.719 supresión (CP-45)</span></div>
+  </div>
+  <div class="flecha">➜</div>
+  <div class="col" style="width:640px">
+    <div class="etapa"><h2>3. Controles de seguridad y calidad en paralelo</h2>
+      <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+        <div class="control"><b>SCA: npm audit + Trivy fs</b><br>Dependencias con vulnerabilidades conocidas.<br><span class="umbral">Umbral: 0 altas o críticas</span><span class="norma">OWASP A06 componentes vulnerables · ISO 27001 A.8.8</span></div>
+        <div class="control"><b>Secretos: gitleaks</b><br>Claves o tokens en todo el historial.<br><span class="umbral">Umbral: 0 secretos</span><span class="norma">OWASP A02 fallas criptográficas · ISO 27001 A.8.24 · Ley 21.719 deber de seguridad</span></div>
+        <div class="control"><b>SAST: SonarQube Community</b><br>Vulnerabilidades, bugs, hotspots y deuda técnica.<br><span class="umbral">Umbral: puerta de calidad OK</span><span class="norma">ISO 25010 mantenibilidad y fiabilidad · CWE · ISO 27001 A.8.28 codificación segura</span></div>
+        <div class="control"><b>E2E + accesibilidad: Playwright × 3 motores + axe-core</b><br>Chromium, Firefox y WebKit; flujos de negocio y teclado.<br><span class="umbral">Umbral: 18/18 por motor, 0 violaciones WCAG</span><span class="norma">WCAG 2.1 AA · ISO 25010 compatibilidad y usabilidad · Ley 20.422 accesibilidad</span></div>
+        <div class="control"><b>Contenedor: docker build + Trivy imagen</b><br>Arranca, responde y corre sin root.<br><span class="umbral">Umbral: 0 críticas, usuario ≠ root</span><span class="norma">ISO 27001 A.8.9 configuración · CIS Docker Benchmark</span></div>
+        <div class="control"><b>DAST: OWASP ZAP con sesión iniciada</b><br>Escaneo activo de la API y del frontend.<br><span class="umbral">Umbral: 0 alertas de riesgo alto</span><span class="norma">OWASP A01, A03, A05 · ISO 27001 A.8.29 pruebas de seguridad</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="flecha">➜</div>
+  <div class="etapa puerta" style="width:210px"><h2>4. Puerta de calidad</h2>
+    <div class="control"><b>Todos los trabajos en verde</b><br>Si un control falla, el cambio no se integra y el incidente se registra con su criticidad.<span class="norma">ISO 27001 A.8.25 ciclo de desarrollo seguro · Ley 21.663 marco de ciberseguridad</span></div>
+    <div class="control"><b>Evidencia como artefacto</b><br>Cobertura, capturas, reportes ZAP y SonarQube descargables por ejecución.<span class="norma">ISO 27001 A.5.28 recolección de evidencia · trazabilidad requisito → caso → resultado</span></div>
+  </div>
+</div>
+<div class="periodico"><h2>Verificaciones periódicas (antes de cada versión, fuera del pipeline por su costo o por requerir URL pública)</h2>
+  <div class="grid">
+    <div class="control"><b>Selenium WebDriver</b><br>16 casos de negocio con axe-core en Chrome.<span class="norma">ISO 29119 · WCAG 2.1 AA</span></div>
+    <div class="control"><b>JMeter (10 y 200 usuarios)</b><br><span class="umbral">Promedio &lt; 300 ms, error &lt; 1 %</span><span class="norma">ISO 25010 eficiencia de desempeño (NFR-PERF-1 y 3)</span></div>
+    <div class="control"><b>Lighthouse</b><br><span class="umbral">LCP móvil &lt; 2 s; accesibilidad 100</span><span class="norma">ISO 25010 · Core Web Vitals (NFR-PERF-2)</span></div>
+    <div class="control"><b>GTmetrix</b><br>Desde Internet, con túnel temporal y datos sintéticos.<span class="norma">ISO 25010 eficiencia de desempeño</span></div>
+  </div>
+</div>
+<div class="leyenda">Rojo: umbral que bloquea. Verde: fundamento normativo o técnico. Ley 21.719 de protección de datos personales (vigencia plena en diciembre de 2026), Ley 21.663 marco de ciberseguridad, ISO/IEC 27001:2022 Anexo A, ISO/IEC 25010, ISO/IEC 29119, OWASP Top 10 2021, WCAG 2.1 AA.</div>
+</div></body></html>

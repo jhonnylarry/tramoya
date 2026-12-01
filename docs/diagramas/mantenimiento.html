@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Plan de mantenimiento de Tramoya</title>
+<style>
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#fff; color:#1b1b1b; }
+  .lienzo { width:1600px; padding:28px 32px; box-sizing:border-box; }
+  h1 { font-size:26px; margin:0 0 4px; } .sub { font-size:15px; color:#444; margin-bottom:20px; }
+  .ciclo { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:14px; }
+  .tipo { border:2px solid #0b4f9c; border-radius:10px; padding:12px 14px; background:#f3f7fc; font-size:13px; line-height:1.4; }
+  .tipo h2 { margin:0 0 6px; font-size:17px; color:#0b4f9c; } .disp { color:#7a2e00; font-weight:bold; }
+  .tipo ul { margin:6px 0 0; padding-left:18px; } .norma { display:block; margin-top:8px; color:#1d5e20; font-size:12px; }
+  .flujo { margin-top:20px; display:flex; align-items:center; gap:10px; }
+  .paso { flex:1; border:2px solid #7a2e00; background:#fff5ec; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.35; }
+  .paso b { display:block; font-size:14px; margin-bottom:3px; color:#7a2e00; }
+  .f { font-size:28px; color:#7a2e00; }
+  .vuelta { text-align:center; font-size:13px; color:#7a2e00; margin-top:6px; }
+</style></head><body><div class="lienzo">
+<h1>Plan de mantenimiento de Tramoya: tipos, disparadores y controles que preservan calidad, seguridad y cumplimiento</h1>
+<div class="sub">Cada cambio, sea del tipo que sea, recorre el mismo ciclo de verificación; ninguna versión se libera sin pasar la puerta de calidad del pipeline.</div>
+<div class="ciclo">
+  <div class="tipo"><h2>Correctivo</h2><span class="disp">Disparador: incidente reportado, alerta del pipeline o de monitoreo.</span>
+    <ul><li>Crítico: corrección inmediata (máx. 24 h); grave: en la semana.</li><li>Cada corrección agrega su caso de regresión (como CP-38 a CP-46).</li><li>Si involucra datos personales: evaluar brecha y notificar.</li></ul>
+    <span class="norma">Ley 21.719 notificación de brechas · ISO 27001 A.5.24–A.5.27 gestión de incidentes</span></div>
+  <div class="tipo"><h2>Preventivo</h2><span class="disp">Disparador: calendario (semanal / mensual / trimestral).</span>
+    <ul><li>Semanal: npm audit, Trivy y actualización de dependencias.</li><li>Mensual: prueba de restauración del respaldo (RPO 24 h, RTO 4 h).</li><li>Trimestral: rotación de JWT_SECRET; anual: rotación de DOCS_KEY con re-cifrado.</li><li>Depuración de datos vencidos según plazo de retención.</li></ul>
+    <span class="norma">ISO 27001 A.8.8, A.8.13 respaldo, A.8.24 criptografía · Ley 21.719 principio de proporcionalidad</span></div>
+  <div class="tipo"><h2>Adaptativo</h2><span class="disp">Disparador: cambio externo (ley, plataforma, navegador, proveedor).</span>
+    <ul><li>Migración de SQLite a PostgreSQL y despliegue con TLS en producción.</li><li>Nuevas versiones de Node.js LTS y navegadores soportados.</li><li>Ajustes por reglamentos de la Agencia de Protección de Datos Personales.</li></ul>
+    <span class="norma">Ley 21.719 · Ley 21.663 · ISO 25010 portabilidad y compatibilidad</span></div>
+  <div class="tipo"><h2>Perfectivo</h2><span class="disp">Disparador: retroalimentación de usuarios y métricas.</span>
+    <ul><li>Mejoras de usabilidad para personas mayores (Lighthouse, axe, pruebas con usuarios).</li><li>Reducir JavaScript sin usar (GTmetrix: 36 KB) y tiempo de servidor.</li><li>Interfaz para supresión de datos y revocación de enlaces.</li></ul>
+    <span class="norma">ISO 25010 usabilidad y eficiencia · WCAG 2.1 AA · Ley 20.422</span></div>
+</div>
+<div class="flujo">
+  <div class="paso"><b>1. Registrar</b>Solicitud o incidente con criticidad (crítico, grave, moderado, leve) y requisito afectado.</div><div class="f">➜</div>
+  <div class="paso"><b>2. Analizar impacto</b>Calidad, seguridad y datos personales (¿requiere evaluación de impacto o aviso al titular?).</div><div class="f">➜</div>
+  <div class="paso"><b>3. Implementar + prueba</b>Rama y pull request; caso de regresión que reproduce el defecto.</div><div class="f">➜</div>
+  <div class="paso"><b>4. Pipeline DevSecOps</b>ESLint, Jest, SCA, gitleaks, SonarQube, E2E × 3, Trivy, ZAP.</div><div class="f">➜</div>
+  <div class="paso"><b>5. Liberar y verificar</b>Respaldo previo, ventana fuera del horario de eventos, JMeter y Lighthouse post-despliegue.</div><div class="f">➜</div>
+  <div class="paso"><b>6. Documentar</b>Bitácora de cambios, evidencia y actualización del ERS y la trazabilidad.</div>
+</div>
+<div class="vuelta">↺ Mejora continua: los hallazgos de cada ciclo alimentan el siguiente (PDCA, ISO 27001 cláusula 10).</div>
+</div></body></html>
