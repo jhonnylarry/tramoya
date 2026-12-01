@@ -1,3 +1,6 @@
+// Secreto JWT y clave de documentos propios del entorno de pruebas (la aplicacion no arranca sin ellos)
+process.env.JWT_SECRET = 'clave-de-pruebas-jest-' + require('crypto').randomBytes(16).toString('hex');
+process.env.DOCS_KEY = require('crypto').randomBytes(32).toString('hex');
 // NF-10: respaldo y recuperación (NFR-SEG-7)
 const fs = require('fs'); const os = require('os'); const path = require('path');
 const request = require('supertest');

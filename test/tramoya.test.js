@@ -1,3 +1,6 @@
+// Secreto JWT y clave de documentos propios del entorno de pruebas (la aplicacion no arranca sin ellos)
+process.env.JWT_SECRET = 'clave-de-pruebas-jest-' + require('crypto').randomBytes(16).toString('hex');
+process.env.DOCS_KEY = require('crypto').randomBytes(32).toString('hex');
 const request = require('supertest');
 const fs = require('fs');
 const os = require('os');
@@ -52,7 +55,7 @@ describe('RF-1 Autenticacion y sesion', () => {
     await registrar('ana');
     const r = await request(app).post('/api/auth/login').send({ usuario: 'ana', password: 'otra' });
     expect(r.status).toBe(401);
-    expect(r.body.error).toBe('Credenciales invalidas');
+    expect(r.body.error).toBe('Credenciales inválidas');
   });
   test('CP-03 RF-1.2 logout revoca el token', async () => {
     const t = await registrar('ana');
@@ -245,7 +248,7 @@ describe('RF-5 Eventos, cotizacion y contrato', () => {
     for (const monto of [0, -1000, 1500.5, '4500000', null]) {
       const r = await request(app).post('/api/eventos').set(auth(t)).send(datosEvento(cid, { monto }));
       expect(r.status).toBe(400);
-      expect(r.body.error).toBe('Monto invalido');
+      expect(r.body.error).toBe('Monto inválido');
     }
   });
   test('CP-34 RB-7 un evento no se confirma sin contrato PDF adjunto', async () => {

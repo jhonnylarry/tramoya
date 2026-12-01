@@ -27,10 +27,10 @@ Node.js 22 o superior. Para las pruebas adicionales: Java 17 o superior (JMeter)
 ```bash
 npm install
 (cd frontend && npm install && npm run build)
-PORT=3000 JWT_SECRET=una-clave-propia node src/server.js
+PORT=3000 JWT_SECRET=$(openssl rand -hex 32) DOCS_KEY=$(openssl rand -hex 32) node src/server.js
 ```
 
-La aplicación queda en http://localhost:3000. Define siempre `JWT_SECRET`: el valor por defecto del código es un incidente crítico documentado (INC-02).
+La aplicación queda en http://localhost:3000. El servidor no arranca sin `JWT_SECRET` (al menos 32 caracteres) ni sin `DOCS_KEY` (32 bytes en hexadecimal, clave de cifrado de los documentos). En producción ambos valores se guardan fuera del repositorio y la clave de documentos se respalda aparte: sin ella los documentos no se pueden descifrar. Con `TLS_CERT` y `TLS_KEY` el servidor atiende en HTTPS; `CORS_ORIGENES` lista los orígenes permitidos (por defecto ninguno).
 
 ## Pruebas
 

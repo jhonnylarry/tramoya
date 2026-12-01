@@ -47,7 +47,18 @@ function crearDb(ruta = ':memory:') {
     );
     CREATE TABLE IF NOT EXISTS enlaces (
       token TEXT PRIMARY KEY,
-      documento_id INTEGER NOT NULL
+      documento_id INTEGER NOT NULL,
+      creado INTEGER NOT NULL,
+      revocado INTEGER NOT NULL DEFAULT 0
+    );
+    CREATE TABLE IF NOT EXISTS revocados (
+      jti TEXT PRIMARY KEY,
+      expira INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS intentos (
+      clave TEXT PRIMARY KEY,
+      fallos INTEGER NOT NULL,
+      bloqueado_hasta INTEGER NOT NULL DEFAULT 0
     );
     CREATE TABLE IF NOT EXISTS auditoria (
       id INTEGER PRIMARY KEY AUTOINCREMENT,

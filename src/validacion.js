@@ -6,8 +6,10 @@ function validarPassword(pw) {
     /[0-9]/.test(pw) && /[^A-Za-z0-9]/.test(pw);
 }
 
+// INC-16: el largo se revisa antes de la expresion regular, y la expresion no tiene cuantificadores
+// que compitan por los mismos caracteres (el dominio excluye el punto), asi que su costo es lineal
 function validarCorreo(c) {
-  return typeof c === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c) && c.length <= 120;
+  return typeof c === 'string' && c.length <= 120 && /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(c);
 }
 
 function texto(v, max = 120) {

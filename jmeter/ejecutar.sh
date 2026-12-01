@@ -5,7 +5,7 @@ N=${1:-10}
 PUERTO=3200
 lsof -ti:$PUERTO | xargs kill 2>/dev/null || true
 sleep 1
-PORT=$PUERTO JWT_SECRET=clave-jmeter node src/server.js > /dev/null 2>&1 &
+PORT=$PUERTO JWT_SECRET=$(openssl rand -hex 32) DOCS_KEY=$(openssl rand -hex 32) node src/server.js > /dev/null 2>&1 &
 SRV=$!
 for i in $(seq 1 60); do curl -sf http://127.0.0.1:$PUERTO/api/health >/dev/null && break; sleep 0.5; done
 ARGS=$(node jmeter/preparar.js http://127.0.0.1:$PUERTO)
