@@ -1,0 +1,9 @@
+GTmetrix - Tramoya (segunda iteracion)
+Configuracion: plan gratuito, ajuste por defecto de GTmetrix (Seattle, WA, EE. UU.; Chrome 154 escritorio, Lighthouse 12.6.1; 1366x768; sin limitacion de conexion; sin video ni Adblock).
+Objeto: pantalla de inicio de Tramoya expuesta temporalmente con un tunel de Cloudflare (trycloudflare.com) hacia el servidor local, con datos sinteticos. El tunel se cerro al terminar.
+Fecha del reporte: 01-12-2026 12:31 (UTC-7). Informe: https://gtmetrix.com/reports/regular-dentists-pens-entrepreneur.trycloudflare.com/DyVk6COB/
+Resultado: GTmetrix Grade A; Performance 97 %; Structure 100 %; LCP 1,0 s; TBT 0 ms; CLS 0.
+Tiempos: TTFB 274 ms (conexion 38 ms, backend 236 ms); FCP 1,0 s; Time to Interactive 1,0 s; Onload 950 ms; Fully Loaded 1,3 s.
+Pagina: 64,1 KB en 4 solicitudes (JS 61,5 KB; CSS 1,23 KB; HTML 971 B; otros 418 B).
+Observaciones (todas de impacto bajo): JavaScript sin usar (ahorro potencial 36 KB); cadena de solicitudes criticas (2 cadenas); respuesta inicial del servidor 235 ms; peso total de red.
+Archivos: gtmetrix_reporte.pdf (reporte de 5 paginas), gtmetrix_pagina-*.png, gtmetrix_net.har (cascada de solicitudes).

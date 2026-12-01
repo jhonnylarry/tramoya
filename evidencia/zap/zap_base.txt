@@ -1,0 +1,37 @@
+Found Java version 17.0.17
+Available memory: 8192 MB
+Using JVM args: -Xmx2048m
+No check for updates for over 3 month - add-ons may well be out of date
+Job requestor set url = ${ZAP_BASE}/api/health
+Job requestor set url = ${ZAP_BASE}/api/auth/login
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/json]
+Job requestor set data = {"usuario":"nadie","password":"incorrecta"}
+Job spider set context = tramoya
+Job spider set maxDuration = 2
+Job passiveScan-wait set maxDuration = 5
+Job report set template = traditional-html
+Job report set reportDir = ${ZAP_SALIDA}
+Job report set reportFile = zap_base
+Job report set reportTitle = Tramoya - escaneo base ZAP
+Job report set template = traditional-json
+Job report set reportDir = ${ZAP_SALIDA}
+Job report set reportFile = zap_base
+Job requestor started
+Job requestor requesting URL http://127.0.0.1:3100/api/health
+Job requestor requesting URL http://127.0.0.1:3100/api/auth/login
+Job requestor finished, time taken: 00:00:00
+Job spider started
+Job spider requesting URL http://127.0.0.1:3100
+Job spider found 26 URLs
+Job spider finished, time taken: 00:00:00
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:02
+Job report started
+Job report generated report /Users/jonathanlarraguibel/Documents/atlas-prototipo/evidencia/zap/zap_base.html
+Job report finished, time taken: 00:00:00
+Job report started
+Job report generated report /Users/jonathanlarraguibel/Documents/atlas-prototipo/evidencia/zap/zap_base.json
+Job report finished, time taken: 00:00:00
+Automation plan succeeded!
+Duracion: 13 s

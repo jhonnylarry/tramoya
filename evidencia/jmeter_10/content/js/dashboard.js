@@ -187,7 +187,7 @@ $(document).ready(function() {
     }, [[0, 0]], 3);
 
     // Create statistics table
-    createTable($("#statisticsTable"), {"supportsControllersDiscrimination": true, "overall": {"data": ["Total", 250323, 0, 0.0, 1.077483890813067, 0, 33, 1.0, 2.0, 2.0, 4.0, 8389.683949458726, 7787.571881441248, 3289.511423526159], "isController": false}, "titles": ["Label", "#Samples", "FAIL", "Error %", "Average", "Min", "Max", "Median", "90th pct", "95th pct", "99th pct", "Transactions/s", "Received", "Sent"], "items": [{"data": ["GET eventos de un cliente", 125159, 0, 0.0, 1.0708299043616443, 0, 16, 1.0, 2.0, 3.0, 4.0, 4199.5436701003255, 1964.434978494195, 1607.6378112102807], "isController": false}, {"data": ["GET listado de clientes", 125164, 0, 0.0, 1.0841376114537635, 0, 33, 1.0, 2.0, 3.0, 4.0, 4195.066362783215, 5825.570671755598, 1683.7619874061538], "isController": false}]}, function(index, item){
+    createTable($("#statisticsTable"), {"supportsControllersDiscrimination": true, "overall": {"data": ["Total", 248669, 0, 0.0, 1.0996626037021109, 0, 16, 1.0, 2.0, 2.0, 3.0, 8301.418794858955, 12131.984304581874, 3254.9035467263398], "isController": false}, "titles": ["Label", "#Samples", "FAIL", "Error %", "Average", "Min", "Max", "Median", "90th pct", "95th pct", "99th pct", "Transactions/s", "Received", "Sent"], "items": [{"data": ["GET eventos de un cliente", 124332, 0, 0.0, 1.0947302383939899, 0, 11, 1.0, 2.0, 2.0, 3.0, 4153.121555266059, 4157.177338034873, 1589.866845375288], "isController": false}, {"data": ["GET listado de clientes", 124337, 0, 0.0, 1.1045947706635952, 0, 16, 1.0, 2.0, 2.0, 3.0, 4150.792855950593, 7977.305020030046, 1665.9920544879822], "isController": false}]}, function(index, item){
         switch(index){
             // Errors pct
             case 3:
@@ -228,7 +228,7 @@ $(document).ready(function() {
     }, [[1, 1]]);
 
         // Create top5 errors by sampler
-    createTable($("#top5ErrorsBySamplerTable"), {"supportsControllersDiscrimination": false, "overall": {"data": ["Total", 250323, 0, "", "", "", "", "", "", "", "", "", ""], "isController": false}, "titles": ["Sample", "#Samples", "#Errors", "Error", "#Errors", "Error", "#Errors", "Error", "#Errors", "Error", "#Errors", "Error", "#Errors"], "items": [{"data": [], "isController": false}, {"data": [], "isController": false}]}, function(index, item){
+    createTable($("#top5ErrorsBySamplerTable"), {"supportsControllersDiscrimination": false, "overall": {"data": ["Total", 248669, 0, "", "", "", "", "", "", "", "", "", ""], "isController": false}, "titles": ["Sample", "#Samples", "#Errors", "Error", "#Errors", "Error", "#Errors", "Error", "#Errors", "Error", "#Errors", "Error", "#Errors"], "items": [{"data": [], "isController": false}, {"data": [], "isController": false}]}, function(index, item){
         return item;
     }, [[0, 0]], 0);
 

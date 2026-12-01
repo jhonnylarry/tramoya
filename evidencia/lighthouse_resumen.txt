@@ -1,2 +1,8 @@
-mobile: Lighthouse 13.5.0 | puntajes {'rendimiento': 100, 'accesibilidad': 100, 'buenas_practicas': 100, 'seo': 91} | LCP 1396 ms | FCP 1.4 s | TBT 20 ms | CLS 0 | fallas: robots-txt
-desktop: Lighthouse 13.5.0 | puntajes {'rendimiento': 100, 'accesibilidad': 100, 'buenas_practicas': 100, 'seo': 91} | LCP 327 ms | FCP 0.3 s | TBT 0 ms | CLS 0 | fallas: robots-txt
+Lighthouse 13.5.0 - segunda iteracion (01-12-2026), servidor local con compresion, Chrome sin interfaz.
+Corrida previa (con robots.txt "Disallow: /"): movil rendimiento 81 (TBT 800 ms, pico aislado de CPU), SEO 63 por la auditoria is-crawlable. Se descarto la exclusion total y se dejo robots.txt valido con "Allow: /": solo la pantalla de inicio de sesion es publica.
+Corrida 1 movil: rendimiento 100, accesibilidad 100, buenas practicas 100, SEO 100 | LCP 1466 ms | TBT 0 ms | sin fallas
+Corrida 2 movil: rendimiento 100, accesibilidad 100, buenas practicas 100, SEO 100 | LCP 1358 ms | TBT 0 ms | sin fallas
+Corrida 3 movil: rendimiento 100, accesibilidad 100, buenas practicas 100, SEO 100 | LCP 1359 ms | TBT 0 ms | sin fallas
+Corrida 1-3 escritorio: 100/100/100/100 | LCP 323-331 ms | TBT 0 ms | sin fallas
+Mediana LCP movil: 1359 ms (umbral NFR-PERF-2: 2000 ms). Iteracion anterior: SEO 91 por robots-txt; ahora 100.
+Reportes HTML: lighthouse_mobile.html y lighthouse_desktop.html (corrida 3).

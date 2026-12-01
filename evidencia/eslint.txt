@@ -1,14 +1,20 @@
 
-src/app.js
-   23:3   warning  Found mkdirSync from package "fs" with non literal argument at index 0      security/detect-non-literal-fs-filename
-  151:11  warning  Generic Object Injection Sink                                               security/detect-object-injection
-  151:33  warning  Generic Object Injection Sink                                               security/detect-object-injection
-  151:64  warning  Function Call Object Injection Sink                                         security/detect-object-injection
-  251:5   warning  Found writeFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+/Users/jonathanlarraguibel/Documents/atlas-prototipo/src/app.js
+   40:3   warning  Found mkdirSync from package "fs" with non literal argument at index 0      security/detect-non-literal-fs-filename
+  181:11  warning  Generic Object Injection Sink                                               security/detect-object-injection
+  181:33  warning  Generic Object Injection Sink                                               security/detect-object-injection
+  181:64  warning  Function Call Object Injection Sink                                         security/detect-object-injection
+  289:5   warning  Found writeFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+  360:53  warning  Found readFileSync from package "fs" with non literal argument at index 0   security/detect-non-literal-fs-filename
 
-src/validacion.js
-  34:20  warning  Function Call Object Injection Sink  security/detect-object-injection
-  53:48  warning  Generic Object Injection Sink        security/detect-object-injection
+/Users/jonathanlarraguibel/Documents/atlas-prototipo/src/server.js
+  19:30  warning  Found readFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+  19:74  warning  Found readFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
 
-✖ 7 problems (0 errors, 7 warnings)
+/Users/jonathanlarraguibel/Documents/atlas-prototipo/src/validacion.js
+  12:54  warning  Unsafe Regular Expression            security/detect-unsafe-regex
+  36:20  warning  Function Call Object Injection Sink  security/detect-object-injection
+  55:48  warning  Generic Object Injection Sink        security/detect-object-injection
+
+✖ 11 problems (0 errors, 11 warnings)
 

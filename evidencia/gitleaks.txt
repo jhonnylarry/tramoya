@@ -1,0 +1,193 @@
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+Finding:     ...al":319,"issues":[{"key":"[1;3;mREDACTED[0m","rule":"javascript:...
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.770910
+File:        evidencia/sonarqube_issues.json
+Line:        1
+Commit:      371fd83720b4f4e232e4eb08c9792b516fc817d9
+Author:      jhonnylarry
+Email:       152074791+jhonnylarry@users.noreply.github.com
+Date:        2026-10-28T20:30:42Z
+Fingerprint: 371fd83720b4f4e232e4eb08c9792b516fc817d9:evidencia/sonarqube_issues.json:generic-api-key:1
+Link:        https://github.com/jhonnylarry/tramoya/blob/371fd83720b4f4e232e4eb08c9792b516fc817d9/evidencia/sonarqube_issues.json#L1
+
+Finding:     ...us":"NOT_LINKED"},{"key":"[1;3;mREDACTED[0m","rule":"javascript:...
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.655221
+File:        evidencia/sonarqube_issues.json
+Line:        1
+Commit:      371fd83720b4f4e232e4eb08c9792b516fc817d9
+Author:      jhonnylarry
+Email:       152074791+jhonnylarry@users.noreply.github.com
+Date:        2026-10-28T20:30:42Z
+Fingerprint: 371fd83720b4f4e232e4eb08c9792b516fc817d9:evidencia/sonarqube_issues.json:generic-api-key:1
+Link:        https://github.com/jhonnylarry/tramoya/blob/371fd83720b4f4e232e4eb08c9792b516fc817d9/evidencia/sonarqube_issues.json#L1
+
+Finding:     ...us":"NOT_LINKED"},{"key":"[1;3;mREDACTED[0m","rule":"javascript:...
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.596892
+File:        evidencia/sonarqube_issues.json
+Line:        1
+Commit:      371fd83720b4f4e232e4eb08c9792b516fc817d9
+Author:      jhonnylarry
+Email:       152074791+jhonnylarry@users.noreply.github.com
+Date:        2026-10-28T20:30:42Z
+Fingerprint: 371fd83720b4f4e232e4eb08c9792b516fc817d9:evidencia/sonarqube_issues.json:generic-api-key:1
+Link:        https://github.com/jhonnylarry/tramoya/blob/371fd83720b4f4e232e4eb08c9792b516fc817d9/evidencia/sonarqube_issues.json#L1
+
+Finding:     ...us":"NOT_LINKED"},{"key":"[1;3;mREDACTED[0m","rule":"javascript:...
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.787302
+File:        evidencia/sonarqube_issues.json
+Line:        1
+Commit:      371fd83720b4f4e232e4eb08c9792b516fc817d9
+Author:      jhonnylarry
+Email:       152074791+jhonnylarry@users.noreply.github.com
+Date:        2026-10-28T20:30:42Z
+Fingerprint: 371fd83720b4f4e232e4eb08c9792b516fc817d9:evidencia/sonarqube_issues.json:generic-api-key:1
+Link:        https://github.com/jhonnylarry/tramoya/blob/371fd83720b4f4e232e4eb08c9792b516fc817d9/evidencia/sonarqube_issues.json#L1
+
+Finding:     ...us":"NOT_LINKED"},{"key":"[1;3;mREDACTED[0m","rule":"javascript:...
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.638830
+File:        evidencia/sonarqube_issues.json
+Line:        1
+Commit:      371fd83720b4f4e232e4eb08c9792b516fc817d9
+Author:      jhonnylarry
+Email:       152074791+jhonnylarry@users.noreply.github.com
+Date:        2026-10-28T20:30:42Z
+Fingerprint: 371fd83720b4f4e232e4eb08c9792b516fc817d9:evidencia/sonarqube_issues.json:generic-api-key:1
+Link:        https://github.com/jhonnylarry/tramoya/blob/371fd83720b4f4e232e4eb08c9792b516fc817d9/evidencia/sonarqube_issues.json#L1
+
+Finding:     ...us":"NOT_LINKED"},{"key":"[1;3;mREDACTED[0m","rule":"javascript:...
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.731746
+File:        evidencia/sonarqube_issues.json
+Line:        1
+Commit:      371fd83720b4f4e232e4eb08c9792b516fc817d9
+Author:      jhonnylarry
+Email:       152074791+jhonnylarry@users.noreply.github.com
+Date:        2026-10-28T20:30:42Z
+Fingerprint: 371fd83720b4f4e232e4eb08c9792b516fc817d9:evidencia/sonarqube_issues.json:generic-api-key:1
+Link:        https://github.com/jhonnylarry/tramoya/blob/371fd83720b4f4e232e4eb08c9792b516fc817d9/evidencia/sonarqube_issues.json#L1
+
+Finding:     ...us":"NOT_LINKED"},{"key":"[1;3;mREDACTED[0m","rule":"javascript:...
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.821888
+File:        evidencia/sonarqube_issues.json
+Line:        1
+Commit:      371fd83720b4f4e232e4eb08c9792b516fc817d9
+Author:      jhonnylarry
+Email:       152074791+jhonnylarry@users.noreply.github.com
+Date:        2026-10-28T20:30:42Z
+Fingerprint: 371fd83720b4f4e232e4eb08c9792b516fc817d9:evidencia/sonarqube_issues.json:generic-api-key:1
+Link:        https://github.com/jhonnylarry/tramoya/blob/371fd83720b4f4e232e4eb08c9792b516fc817d9/evidencia/sonarqube_issues.json#L1
+
+Finding:     ...us":"NOT_LINKED"},{"key":"[1;3;mREDACTED[0m","rule":"javascript:...
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.728972
+File:        evidencia/sonarqube_issues.json
+Line:        1
+Commit:      371fd83720b4f4e232e4eb08c9792b516fc817d9
+Author:      jhonnylarry
+Email:       152074791+jhonnylarry@users.noreply.github.com
+Date:        2026-10-28T20:30:42Z
+Fingerprint: 371fd83720b4f4e232e4eb08c9792b516fc817d9:evidencia/sonarqube_issues.json:generic-api-key:1
+Link:        https://github.com/jhonnylarry/tramoya/blob/371fd83720b4f4e232e4eb08c9792b516fc817d9/evidencia/sonarqube_issues.json#L1
+
+Finding:     ...us":"NOT_LINKED"},{"key":"[1;3;mREDACTED[0m","rule":"javascript:...
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.683542
+File:        evidencia/sonarqube_issues.json
+Line:        1
+Commit:      371fd83720b4f4e232e4eb08c9792b516fc817d9
+Author:      jhonnylarry
+Email:       152074791+jhonnylarry@users.noreply.github.com
+Date:        2026-10-28T20:30:42Z
+Fingerprint: 371fd83720b4f4e232e4eb08c9792b516fc817d9:evidencia/sonarqube_issues.json:generic-api-key:1
+Link:        https://github.com/jhonnylarry/tramoya/blob/371fd83720b4f4e232e4eb08c9792b516fc817d9/evidencia/sonarqube_issues.json#L1
+
+Finding:     ...us":"NOT_LINKED"},{"key":"[1;3;mREDACTED[0m","rule":"javascript:...
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.773684
+File:        evidencia/sonarqube_issues.json
+Line:        1
+Commit:      371fd83720b4f4e232e4eb08c9792b516fc817d9
+Author:      jhonnylarry
+Email:       152074791+jhonnylarry@users.noreply.github.com
+Date:        2026-10-28T20:30:42Z
+Fingerprint: 371fd83720b4f4e232e4eb08c9792b516fc817d9:evidencia/sonarqube_issues.json:generic-api-key:1
+Link:        https://github.com/jhonnylarry/tramoya/blob/371fd83720b4f4e232e4eb08c9792b516fc817d9/evidencia/sonarqube_issues.json#L1
+
+Finding:     ...us":"NOT_LINKED"},{"key":"[1;3;mREDACTED[0m","rule":"javascript:...
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.847435
+File:        evidencia/sonarqube_issues.json
+Line:        1
+Commit:      371fd83720b4f4e232e4eb08c9792b516fc817d9
+Author:      jhonnylarry
+Email:       152074791+jhonnylarry@users.noreply.github.com
+Date:        2026-10-28T20:30:42Z
+Fingerprint: 371fd83720b4f4e232e4eb08c9792b516fc817d9:evidencia/sonarqube_issues.json:generic-api-key:1
+Link:        https://github.com/jhonnylarry/tramoya/blob/371fd83720b4f4e232e4eb08c9792b516fc817d9/evidencia/sonarqube_issues.json#L1
+
+Finding:     ...us":"NOT_LINKED"},{"key":"[1;3;mREDACTED[0m","rule":"javascript:...
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.704511
+File:        evidencia/sonarqube_issues.json
+Line:        1
+Commit:      371fd83720b4f4e232e4eb08c9792b516fc817d9
+Author:      jhonnylarry
+Email:       152074791+jhonnylarry@users.noreply.github.com
+Date:        2026-10-28T20:30:42Z
+Fingerprint: 371fd83720b4f4e232e4eb08c9792b516fc817d9:evidencia/sonarqube_issues.json:generic-api-key:1
+Link:        https://github.com/jhonnylarry/tramoya/blob/371fd83720b4f4e232e4eb08c9792b516fc817d9/evidencia/sonarqube_issues.json#L1
+
+Finding:     ...us":"NOT_LINKED"},{"key":"[1;3;mREDACTED[0m","rule":"javascript:...
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.631478
+File:        evidencia/sonarqube_issues.json
+Line:        1
+Commit:      371fd83720b4f4e232e4eb08c9792b516fc817d9
+Author:      jhonnylarry
+Email:       152074791+jhonnylarry@users.noreply.github.com
+Date:        2026-10-28T20:30:42Z
+Fingerprint: 371fd83720b4f4e232e4eb08c9792b516fc817d9:evidencia/sonarqube_issues.json:generic-api-key:1
+Link:        https://github.com/jhonnylarry/tramoya/blob/371fd83720b4f4e232e4eb08c9792b516fc817d9/evidencia/sonarqube_issues.json#L1
+
+Finding:     ...us":"NOT_LINKED"},{"key":"[1;3;mREDACTED[0m","rule":"javascript:...
+Secret:      [1;3;mREDACTED[0m
+RuleID:      generic-api-key
+Entropy:     3.708003
+File:        evidencia/sonarqube_issues.json
+Line:        1
+Commit:      371fd83720b4f4e232e4eb08c9792b516fc817d9
+Author:      jhonnylarry
+Email:       152074791+jhonnylarry@users.noreply.github.com
+Date:        2026-10-28T20:30:42Z
+Fingerprint: 371fd83720b4f4e232e4eb08c9792b516fc817d9:evidencia/sonarqube_issues.json:generic-api-key:1
+Link:        https://github.com/jhonnylarry/tramoya/blob/371fd83720b4f4e232e4eb08c9792b516fc817d9/evidencia/sonarqube_issues.json#L1
+
+[90m3:42PM[0m [32mINF[0m [1m11 commits scanned.[0m
+[90m3:42PM[0m [32mINF[0m [1mscanned ~5631346 bytes (5.63 MB) in 315ms[0m
+[90m3:42PM[0m [33mWRN[0m [1mleaks found: 14[0m
+codigo 1

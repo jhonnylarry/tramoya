@@ -1,0 +1,79 @@
+{
+  "navegador": "chrome 158.0.8127.38",
+  "duracion_s": 5,
+  "casos": [
+    {
+      "id": "SEL-01a politica de contrasena visible al usuario",
+      "ok": true,
+      "det": "La contraseña debe tener al menos 12 caracteres, con mayúscula, minúscula, número y símbolo."
+    },
+    {
+      "id": "SEL-01b registro e inicio de sesion llevan a crear productora",
+      "ok": true
+    },
+    {
+      "id": "SEL-02 crear productora deja al usuario como administrador en Clientes",
+      "ok": true
+    },
+    {
+      "id": "SEL-03a RUT con digito verificador incorrecto es rechazado con mensaje claro",
+      "ok": true,
+      "det": "Revise los datos del cliente: el nombre solo admite letras, números y signos básicos, y el RUT debe tener un dígito verificador válido (por ejemplo 12.345.678-5)."
+    },
+    {
+      "id": "SEL-03b RUT valido permite crear el cliente",
+      "ok": true
+    },
+    {
+      "id": "SEL-AXE clientes",
+      "ok": true,
+      "det": "0 violaciones WCAG 2.1 A/AA"
+    },
+    {
+      "id": "SEL-04 nombre con \"<script>\" es rechazado con mensaje amigable",
+      "ok": true,
+      "det": "Revise los datos del cliente: el nombre solo admite letras, números y signos básicos, y el RUT debe tener un dígito verificador válido (por ejemplo 12.345.678-5)."
+    },
+    {
+      "id": "SEL-05 evento nuevo queda en estado Cotizado",
+      "ok": true,
+      "det": "estado=Cotizado"
+    },
+    {
+      "id": "SEL-06a RB-7 no permite confirmar sin contrato y lo explica",
+      "ok": true,
+      "det": "Para confirmar el evento primero adjunte el contrato en PDF."
+    },
+    {
+      "id": "SEL-06b con contrato adjunto el evento a 20 dias queda Proximo",
+      "ok": true,
+      "det": "estado=Próximo"
+    },
+    {
+      "id": "SEL-AXE eventos",
+      "ok": true,
+      "det": "0 violaciones WCAG 2.1 A/AA"
+    },
+    {
+      "id": "SEL-07a primer Tab enfoca el enlace \"Saltar al contenido\"",
+      "ok": true,
+      "det": "A.saltar"
+    },
+    {
+      "id": "SEL-07b login completo usando solo teclado",
+      "ok": true
+    },
+    {
+      "id": "SEL-08 movil (375x812) sin desborde horizontal",
+      "ok": true
+    },
+    {
+      "id": "SEL-08 tablet (768x1024) sin desborde horizontal",
+      "ok": true
+    },
+    {
+      "id": "SEL-08 escritorio (1440x900) sin desborde horizontal",
+      "ok": true
+    }
+  ]
+}

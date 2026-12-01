@@ -1,0 +1,82 @@
+2026-11-25T15:43:39-03:00	WARN	[report] No enabled scanners found. Summary table will not be displayed.
+
+package-lock.json (npm)
+=======================
+Total: 16 (UNKNOWN: 0, LOW: 7, MEDIUM: 3, HIGH: 6, CRITICAL: 0)
+
+┌────────────────┬─────────────────┬──────────┬────────┬───────────────────┬────────────────────────────────────┬──────────────────────────────────────────────────────────────┐
+│    Library     │  Vulnerability  │ Severity │ Status │ Installed Version │           Fixed Version            │                            Title                             │
+├────────────────┼─────────────────┼──────────┼────────┼───────────────────┼────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ body-parser    │ CVE-2024-45590  │ HIGH     │ fixed  │ 1.20.2            │ 1.20.3                             │ body-parser: Denial of Service Vulnerability in body-parser  │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2024-45590                   │
+│                ├─────────────────┤          │        │                   ├────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                │ CVE-2026-111181 │          │        │                   │ 2.4.0, 1.20.9                      │ body-parser: body-parser: Denial of Service via unhandled    │
+│                │                 │          │        │                   │                                    │ decompression stream error                                   │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2026-111181                  │
+│                ├─────────────────┼──────────┤        │                   ├────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                │ CVE-2026-12590  │ LOW      │        │                   │ 1.20.6, 2.3.0                      │ body-parser: body-parser: Denial of Service via invalid      │
+│                │                 │          │        │                   │                                    │ limit option                                                 │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2026-12590                   │
+├────────────────┼─────────────────┼──────────┤        ├───────────────────┼────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ compression    │ CVE-2026-87776  │ HIGH     │        │ 1.7.4             │ 1.8.2                              │ compression: compression: Denial of Service via memory leak  │
+│                │                 │          │        │                   │                                    │ on premature response close...                               │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2026-87776                   │
+├────────────────┼─────────────────┼──────────┤        ├───────────────────┼────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ cookie         │ CVE-2024-47764  │ LOW      │        │ 0.6.0             │ 0.7.0                              │ cookie: cookie accepts cookie name, path, and domain with    │
+│                │                 │          │        │                   │                                    │ out of bounds...                                             │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2024-47764                   │
+├────────────────┼─────────────────┤          │        ├───────────────────┼────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ express        │ CVE-2024-43796  │          │        │ 4.19.2            │ 4.20.0, 5.0.0                      │ express: Improper Input Handling in Express Redirects        │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2024-43796                   │
+├────────────────┼─────────────────┤          │        ├───────────────────┼────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ on-headers     │ CVE-2025-7339   │          │        │ 1.0.2             │ 1.1.0                              │ on-headers: on-headers vulnerable to http response header    │
+│                │                 │          │        │                   │                                    │ manipulation                                                 │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2025-7339                    │
+├────────────────┼─────────────────┼──────────┤        ├───────────────────┼────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ path-to-regexp │ CVE-2024-45296  │ HIGH     │        │ 0.1.7             │ 1.9.0, 0.1.10, 8.0.0, 3.3.0, 6.3.0 │ path-to-regexp: Backtracking regular expressions cause ReDoS │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2024-45296                   │
+│                ├─────────────────┤          │        │                   ├────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                │ CVE-2024-52798  │          │        │                   │ 0.1.12                             │ path-to-regexp: path-to-regexp Unpatched `path-to-regexp`    │
+│                │                 │          │        │                   │                                    │ ReDoS in 0.1.x                                               │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2024-52798                   │
+│                ├─────────────────┤          │        │                   ├────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                │ CVE-2026-4867   │          │        │                   │ 0.1.13                             │ path-to-regexp: path-to-regexp: Denial of Service via        │
+│                │                 │          │        │                   │                                    │ catastrophic backtracking from malformed URL parameters...   │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2026-4867                    │
+├────────────────┼─────────────────┼──────────┤        ├───────────────────┼────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ qs             │ CVE-2025-15284  │ MEDIUM   │        │ 6.11.0            │ 6.14.1                             │ qs: qs: Denial of Service via improper input validation in   │
+│                │                 │          │        │                   │                                    │ array parsing...                                             │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2025-15284                   │
+│                ├─────────────────┤          │        │                   ├────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                │ CVE-2026-110816 │          │        │                   │ 6.16.1                             │ qs: qs: Denial of Service via unhandled exception during     │
+│                │                 │          │        │                   │                                    │ array serialization                                          │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2026-110816                  │
+│                ├─────────────────┤          │        │                   ├────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                │ CVE-2026-82417  │          │        │                   │ 6.16.0                             │ qs: qs: Denial of Service via improper validation in         │
+│                │                 │          │        │                   │                                    │ stringify function                                           │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2026-82417                   │
+│                ├─────────────────┼──────────┤        │                   ├────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                │ CVE-2026-2391   │ LOW      │        │                   │ 6.14.2                             │ qs: qs's arrayLimit bypass in comma parsing allows denial of │
+│                │                 │          │        │                   │                                    │ service                                                      │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2026-2391                    │
+├────────────────┼─────────────────┤          │        ├───────────────────┼────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ send           │ CVE-2024-43799  │          │        │ 0.18.0            │ 0.19.0                             │ send: Code Execution Vulnerability in Send Library           │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2024-43799                   │
+├────────────────┼─────────────────┤          │        ├───────────────────┼────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ serve-static   │ CVE-2024-43800  │          │        │ 1.15.0            │ 1.16.0, 2.1.0                      │ serve-static: Improper Sanitization in serve-static          │
+│                │                 │          │        │                   │                                    │ https://avd.aquasec.com/nvd/cve-2024-43800                   │
+└────────────────┴─────────────────┴──────────┴────────┴───────────────────┴────────────────────────────────────┴──────────────────────────────────────────────────────────────┘
+
+Dockerfile (dockerfile)
+=======================
+Tests: 1 (SUCCESSES: 0, FAILURES: 1)
+Failures: 1 (UNKNOWN: 0, LOW: 1, MEDIUM: 0, HIGH: 0, CRITICAL: 0)
+
+DS-0026 (LOW): Add HEALTHCHECK instruction in your Dockerfile
+════════════════════════════════════════
+You should add HEALTHCHECK instruction in your docker container images to perform the health check on running containers.
+
+See https://avd.aquasec.com/misconfig/ds-0026
+────────────────────────────────────────
+
+

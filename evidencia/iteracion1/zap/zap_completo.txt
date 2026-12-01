@@ -1,0 +1,91 @@
+Found Java version 17.0.17
+Available memory: 8192 MB
+Using JVM args: -Xmx2048m
+No check for updates for over 3 month - add-ons may well be out of date
+Job replacer set description = Token JWT de la sesion de prueba
+Job replacer set matchType = req_header
+Job replacer set matchString = Authorization
+Job replacer set matchRegex = false
+Job replacer set replacementString = Bearer ${ZAP_TOKEN}
+Job requestor set url = ${ZAP_BASE}/api/health
+Job requestor set url = ${ZAP_BASE}/api/auth/login
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/json]
+Job requestor set data = {"usuario":"zap","password":"incorrecta"}
+Job requestor set url = ${ZAP_BASE}/api/auth/register
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/json]
+Job requestor set data = {"usuario":"nuevo","password":"Clave-Segura-2026!","correo":"nuevo@x.cl"}
+Job requestor set url = ${ZAP_BASE}/api/productoras
+Job requestor set url = ${ZAP_BASE}/api/productoras/${ZAP_PID}/usuarios
+Job requestor set url = ${ZAP_BASE}/api/productoras/${ZAP_PID}/clientes?pagina=1&buscar=Cliente
+Job requestor set url = ${ZAP_BASE}/api/productoras/${ZAP_PID}/clientes
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/json]
+Job requestor set data = {"tipo":"persona","rut":"11.111.111-1","nombre":"Persona Prueba","correo":"p@x.cl"}
+Job requestor set url = ${ZAP_BASE}/api/clientes/${ZAP_CID}
+Job requestor set method = PUT
+Job requestor set headers = [Content-Type: application/json]
+Job requestor set data = {"tipo":"empresa","rut":"76.086.428-5","nombre":"Cliente Editado"}
+Job requestor set url = ${ZAP_BASE}/api/clientes/${ZAP_CID}/eventos
+Job requestor set url = ${ZAP_BASE}/api/eventos
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/json]
+Job requestor set data = {"cliente_id":${ZAP_CID},"titulo":"Concierto","fecha_evento":"2027-05-01","recinto":"Teatro","aforo":300,"monto":2500000}
+Job requestor set url = ${ZAP_BASE}/api/eventos/${ZAP_EID}/confirmar
+Job requestor set method = POST
+Job requestor set url = ${ZAP_BASE}/api/eventos/${ZAP_EID}/compartir
+Job requestor set method = POST
+Job requestor set url = ${ZAP_BASE}/api/documentos/${ZAP_DID}
+Job requestor set url = ${ZAP_BASE}/api/cotizacion/${ZAP_ENLACE}
+Job requestor set url = ${ZAP_BASE}/api/productoras/${ZAP_PID}/auditoria
+Job spider set context = tramoya
+Job spider set maxDuration = 2
+Job passiveScan-wait set maxDuration = 5
+Job activeScan set context = tramoya
+Job activeScan set maxScanDurationInMins = 12
+Job passiveScan-wait set maxDuration = 5
+Job report set template = traditional-html
+Job report set reportDir = ${ZAP_SALIDA}
+Job report set reportFile = zap_completo
+Job report set reportTitle = Tramoya - escaneo completo ZAP
+Job report set template = traditional-json
+Job report set reportDir = ${ZAP_SALIDA}
+Job report set reportFile = zap_completo
+Job replacer started
+Job replacer finished, time taken: 00:00:00
+Job requestor started
+Job requestor requesting URL http://127.0.0.1:3100/api/health
+Job requestor requesting URL http://127.0.0.1:3100/api/auth/login
+Job requestor requesting URL http://127.0.0.1:3100/api/auth/register
+Job requestor requesting URL http://127.0.0.1:3100/api/productoras
+Job requestor requesting URL http://127.0.0.1:3100/api/productoras/1/usuarios
+Job requestor requesting URL http://127.0.0.1:3100/api/productoras/1/clientes?pagina=1&buscar=Cliente
+Job requestor requesting URL http://127.0.0.1:3100/api/productoras/1/clientes
+Job requestor requesting URL http://127.0.0.1:3100/api/clientes/1
+Job requestor requesting URL http://127.0.0.1:3100/api/clientes/1/eventos
+Job requestor requesting URL http://127.0.0.1:3100/api/eventos
+Job requestor requesting URL http://127.0.0.1:3100/api/eventos/1/confirmar
+Job requestor requesting URL http://127.0.0.1:3100/api/eventos/1/compartir
+Job requestor requesting URL http://127.0.0.1:3100/api/documentos/1
+Job requestor requesting URL http://127.0.0.1:3100/api/cotizacion/4040386b5f18a6262b826754cc4a8522
+Job requestor requesting URL http://127.0.0.1:3100/api/productoras/1/auditoria
+Job requestor finished, time taken: 00:00:00
+Job spider started
+Job spider requesting URL http://127.0.0.1:3100
+Job spider found 44 URLs
+Job spider finished, time taken: 00:00:00
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:03
+Job activeScan started
+Job activeScan finished, time taken: 00:00:37
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:01
+Job report started
+Job report generated report /Users/jonathanlarraguibel/Documents/atlas-prototipo/evidencia/zap/zap_completo.html
+Job report finished, time taken: 00:00:00
+Job report started
+Job report generated report /Users/jonathanlarraguibel/Documents/atlas-prototipo/evidencia/zap/zap_completo.json
+Job report finished, time taken: 00:00:00
+Automation plan succeeded!
+Duracion: 55 s

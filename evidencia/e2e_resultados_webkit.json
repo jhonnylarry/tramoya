@@ -54,12 +54,12 @@
   },
   {
     "id": "E2E-06 primer Tab enfoca el enlace \"Saltar al contenido\"",
-    "ok": false,
-    "det": "INPUT.:"
+    "ok": true,
+    "det": "A.saltar:Saltar al contenido"
   },
   {
     "id": "E2E-07 login completo usando solo teclado",
-    "ok": false
+    "ok": true
   },
   {
     "id": "E2E-08 controles interactivos de al menos 44 px",

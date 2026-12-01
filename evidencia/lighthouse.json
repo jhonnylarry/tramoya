@@ -1,33 +1,31 @@
 {
   "mobile": {
     "version": "13.5.0",
-    "url": "http://localhost:3100/",
+    "url": "http://127.0.0.1:3100/",
     "puntajes": {
       "rendimiento": 100,
       "accesibilidad": 100,
       "buenas_practicas": 100,
-      "seo": 91
+      "seo": 100
     },
     "metricas": {
-      "FCP": "1.4 s",
+      "FCP": "1.2 s",
       "LCP": "1.4 s",
-      "TBT": "20 ms",
+      "TBT": "0 ms",
       "CLS": "0",
-      "SpeedIndex": "1.6 s"
+      "SpeedIndex": "1.2 s"
     },
-    "LCP_ms": 1396,
-    "fallas": [
-      "robots-txt"
-    ]
+    "LCP_ms": 1359,
+    "fallas": []
   },
   "desktop": {
     "version": "13.5.0",
-    "url": "http://localhost:3100/",
+    "url": "http://127.0.0.1:3100/",
     "puntajes": {
       "rendimiento": 100,
       "accesibilidad": 100,
       "buenas_practicas": 100,
-      "seo": 91
+      "seo": 100
     },
     "metricas": {
       "FCP": "0.3 s",
@@ -36,9 +34,7 @@
       "CLS": "0",
       "SpeedIndex": "0.3 s"
     },
-    "LCP_ms": 327,
-    "fallas": [
-      "robots-txt"
-    ]
+    "LCP_ms": 331,
+    "fallas": []
   }
 }

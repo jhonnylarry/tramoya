@@ -1,27 +1,20 @@
   console.log
-    NF-10 tiempo respaldo+restauracion (ms): 2 | filas antes: [ 1, 1, 1, 1, 1 ]
+    CP-40 tiempo con correo de 95.003 caracteres (ms): 16
 
-      at Object.log (test/respaldo.test.js:30:11)
+      at Object.log (test/iteracion2.test.js:60:13)
 
   console.log
-    CP-29 tiempo de subida (ms): 19
+    NF-10 tiempo respaldo+restauracion (ms): 23 | filas antes: [ 1, 1, 1, 1, 1 ]
 
-      at Object.log (test/tramoya.test.js:333:13)
+      at Object.log (test/respaldo.test.js:33:11)
 
-----------------|---------|----------|---------|---------|-----------------------------------------------
-File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                             
-----------------|---------|----------|---------|---------|-----------------------------------------------
-All files       |   85.01 |    73.68 |      88 |   93.28 |                                               
- scripts        |   88.23 |       50 |     100 |   90.32 |                                               
-  respaldo.js   |   88.23 |       50 |     100 |   90.32 | 43-45                                         
- src            |   84.66 |    74.77 |   86.95 |   93.65 |                                               
-  app.js        |   83.02 |       72 |   82.35 |   92.69 | 41,95,109-110,114-115,130-135,280-281,313-314 
-  db.js         |     100 |        0 |     100 |     100 | 3                                             
-  eventos.js    |     100 |      100 |     100 |     100 |                                               
-  validacion.js |   92.59 |    85.71 |     100 |     100 | 4,13,28,38                                    
-----------------|---------|----------|---------|---------|-----------------------------------------------
-Test Suites: 2 passed, 2 total
-Tests:       39 passed, 39 total
+  console.log
+    CP-29 tiempo de subida (ms): 20
+
+      at Object.log (test/tramoya.test.js:336:13)
+
+Test Suites: 3 passed, 3 total
+Tests:       48 passed, 48 total
 Snapshots:   0 total
-Time:        7.244 s
+Time:        14.34 s
 Ran all test suites.
