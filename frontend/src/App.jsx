@@ -127,18 +127,18 @@ function Clientes({ productora, esAdmin, onVerEventos }) {
     try { const r = await api(`/api/productoras/${productora.id}/clientes?pagina=${pagina}&tam=${TAM}&nombre=${encodeURIComponent(filtro)}`); setDatos(r.datos); }
     catch (e) { setError(amable(e)); }
   }
-  useEffect(() => { cargar(); }, [pagina, filtro, productora.id]); // eslint-disable-line
+  useEffect(() => { void cargar(); }, [pagina, filtro, productora.id]); // eslint-disable-line
 
   async function guardar(e) {
     e.preventDefault(); setError(''); setOk('');
     try {
       if (edit) await api(`/api/clientes/${edit}`, { metodo: 'PUT', cuerpo: f });
       else await api(`/api/productoras/${productora.id}/clientes`, { metodo: 'POST', cuerpo: f });
-      setOk(edit ? 'Cliente actualizado.' : 'Cliente creado.'); setEdit(null); setF(VACIO_CLIENTE); cargar();
+      setOk(edit ? 'Cliente actualizado.' : 'Cliente creado.'); setEdit(null); setF(VACIO_CLIENTE); await cargar();
     } catch (err) { setError(amable(err)); }
   }
   async function eliminar(id) {
-    try { await api(`/api/clientes/${id}?confirmar=true`, { metodo: 'DELETE' }); setBorrar(null); setOk('Cliente eliminado.'); cargar(); }
+    try { await api(`/api/clientes/${id}?confirmar=true`, { metodo: 'DELETE' }); setBorrar(null); setOk('Cliente eliminado.'); await cargar(); }
     catch (err) { setError(amable(err)); }
   }
 
@@ -211,23 +211,23 @@ function Eventos({ cliente, esAdmin, volver }) {
   const [datos, setDatos] = useState([]); const [error, setError] = useState(''); const [ok, setOk] = useState(''); const [enlace, setEnlace] = useState('');
   const [f, setF] = useState(VACIO_EVENTO);
   const cargar = async () => { try { setDatos((await api(`/api/clientes/${cliente.id}/eventos`)).datos); } catch (e) { setError(amable(e)); } };
-  useEffect(() => { cargar(); }, [cliente.id]); // eslint-disable-line
+  useEffect(() => { void cargar(); }, [cliente.id]); // eslint-disable-line
 
   async function crear(e) {
     e.preventDefault(); setError(''); setOk('');
     const cuerpo = { ...f, cliente_id: cliente.id, aforo: Number(f.aforo), monto: Number(f.monto) };
-    try { await api('/api/eventos', { metodo: 'POST', cuerpo }); setOk('Evento creado como cotizado.'); setF(VACIO_EVENTO); cargar(); }
+    try { await api('/api/eventos', { metodo: 'POST', cuerpo }); setOk('Evento creado como cotizado.'); setF(VACIO_EVENTO); await cargar(); }
     catch (err) { setError(amable(err)); }
   }
   async function subir(id, tipo, archivo) {
     if (!archivo) return; setError(''); setOk('');
     const fd = new FormData(); fd.append('tipo', tipo); fd.append('archivo', archivo);
-    try { await api(`/api/eventos/${id}/documentos`, { metodo: 'POST', form: fd }); setOk(tipo === 'contrato' ? 'Contrato adjuntado.' : 'Cotización adjuntada.'); cargar(); }
+    try { await api(`/api/eventos/${id}/documentos`, { metodo: 'POST', form: fd }); setOk(tipo === 'contrato' ? 'Contrato adjuntado.' : 'Cotización adjuntada.'); await cargar(); }
     catch (err) { setError(amable(err)); }
   }
   async function confirmar(id) {
     setError(''); setOk('');
-    try { await api(`/api/eventos/${id}/confirmar`, { metodo: 'POST' }); setOk('Evento confirmado.'); cargar(); }
+    try { await api(`/api/eventos/${id}/confirmar`, { metodo: 'POST' }); setOk('Evento confirmado.'); await cargar(); }
     catch (err) { setError(amable(err)); }
   }
   async function descargar(docId) {
@@ -293,10 +293,10 @@ function Eventos({ cliente, esAdmin, volver }) {
 function Usuarios({ productora }) {
   const [datos, setDatos] = useState([]); const [error, setError] = useState(''); const [f, setF] = useState({ usuario: '', rol: 'coordinador' });
   const cargar = async () => { try { setDatos((await api(`/api/productoras/${productora.id}/usuarios`)).datos); } catch (e) { setError(amable(e)); } };
-  useEffect(() => { cargar(); }, [productora.id]); // eslint-disable-line
-  async function agregar(e) { e.preventDefault(); setError(''); try { await api(`/api/productoras/${productora.id}/usuarios`, { metodo: 'POST', cuerpo: f }); setF({ usuario: '', rol: 'coordinador' }); cargar(); } catch (err) { setError(amable(err)); } }
-  async function cambiarRol(id, rol) { try { await api(`/api/productoras/${productora.id}/usuarios/${id}`, { metodo: 'PUT', cuerpo: { rol } }); cargar(); } catch (err) { setError(amable(err)); } }
-  async function quitar(id) { try { await api(`/api/productoras/${productora.id}/usuarios/${id}`, { metodo: 'DELETE' }); cargar(); } catch (err) { setError(amable(err)); } }
+  useEffect(() => { void cargar(); }, [productora.id]); // eslint-disable-line
+  async function agregar(e) { e.preventDefault(); setError(''); try { await api(`/api/productoras/${productora.id}/usuarios`, { metodo: 'POST', cuerpo: f }); setF({ usuario: '', rol: 'coordinador' }); await cargar(); } catch (err) { setError(amable(err)); } }
+  async function cambiarRol(id, rol) { try { await api(`/api/productoras/${productora.id}/usuarios/${id}`, { metodo: 'PUT', cuerpo: { rol } }); await cargar(); } catch (err) { setError(amable(err)); } }
+  async function quitar(id) { try { await api(`/api/productoras/${productora.id}/usuarios/${id}`, { metodo: 'DELETE' }); await cargar(); } catch (err) { setError(amable(err)); } }
   return (
     <main id="contenido">
       <h2>Equipo de la productora</h2>
@@ -341,8 +341,12 @@ export default function App() {
   const [usuario, setUsuario] = useState(null); const [productora, setProductora] = useState(undefined);
   const [vista, setVista] = useState('clientes'); const [cliente, setCliente] = useState(null);
 
-  async function cargarProductora() { const r = await api('/api/productoras'); setProductora(r.datos[0] || null); }
-  useEffect(() => { if (usuario) cargarProductora(); }, [usuario]);
+  // INC-11: si la sesion expiro o la API no responde, se vuelve al inicio de sesion en vez de dejar la promesa sin manejar
+  async function cargarProductora() {
+    try { const r = await api('/api/productoras'); setProductora(r.datos[0] || null); }
+    catch { token = null; setUsuario(null); }
+  }
+  useEffect(() => { if (usuario) void cargarProductora(); }, [usuario]);
   useEffect(() => { document.title = `Tramoya - ${usuario ? vista : 'Acceso'}`; }, [vista, usuario]);
 
   async function salir() { try { await api('/api/auth/logout', { metodo: 'POST' }); } catch (e) { /* sesión ya inválida */ } token = null; setUsuario(null); setProductora(undefined); setCliente(null); setVista('clientes'); }

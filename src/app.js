@@ -196,8 +196,8 @@ function crearApp({
   });
 
   app.get('/api/productoras/:productoraId/clientes', auth, exigirMiembro, (req, res) => {
-    const pagina = Math.max(1, parseInt(req.query.pagina, 10) || 1);
-    const tam = Math.min(50, Math.max(1, parseInt(req.query.tam, 10) || 10));
+    const pagina = Math.max(1, Number.parseInt(req.query.pagina, 10) || 1);
+    const tam = Math.min(50, Math.max(1, Number.parseInt(req.query.tam, 10) || 10));
     const filtro = `%${String(req.query.nombre || '')}%`;
     const filas = db.prepare('SELECT id, tipo, rut, nombre, descripcion, direccion, contacto FROM clientes WHERE productora_id=? AND activo=1 AND nombre LIKE ? ORDER BY id LIMIT ? OFFSET ?')
       .all(req.productoraId, filtro, tam, (pagina - 1) * tam);
