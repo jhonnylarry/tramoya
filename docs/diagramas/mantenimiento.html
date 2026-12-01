@@ -18,7 +18,7 @@
 <div class="sub">Cada cambio, sea del tipo que sea, recorre el mismo ciclo de verificación; ninguna versión se libera sin pasar la puerta de calidad del pipeline.</div>
 <div class="ciclo">
   <div class="tipo"><h2>Correctivo</h2><span class="disp">Disparador: incidente reportado, alerta del pipeline o de monitoreo.</span>
-    <ul><li>Crítico: corrección inmediata (máx. 24 h); grave: en la semana.</li><li>Cada corrección agrega su caso de regresión (como CP-38 a CP-46).</li><li>Si involucra datos personales: evaluar brecha y notificar.</li></ul>
+    <ul><li>Crítico: corrección inmediata (máx. 24 h); grave: en la semana.</li><li>Cada corrección agrega su caso de regresión (como CP-38 a CP-47).</li><li>Si involucra datos personales: evaluar brecha y notificar.</li></ul>
     <span class="norma">Ley 21.719 notificación de brechas · ISO 27001 A.5.24–A.5.27 gestión de incidentes</span></div>
   <div class="tipo"><h2>Preventivo</h2><span class="disp">Disparador: calendario (semanal / mensual / trimestral).</span>
     <ul><li>Semanal: npm audit, Trivy y actualización de dependencias.</li><li>Mensual: prueba de restauración del respaldo (RPO 24 h, RTO 4 h).</li><li>Trimestral: rotación de JWT_SECRET; anual: rotación de DOCS_KEY con re-cifrado.</li><li>Depuración de datos vencidos según plazo de retención.</li></ul>

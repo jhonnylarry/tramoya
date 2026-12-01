@@ -1,0 +1,11 @@
+Ejecucion https://github.com/jhonnylarry/tramoya/actions/runs/46738175696
+Commit a4ad010 | inicio 2026-12-01T20:28:55Z | fin 2026-12-01T20:36:17Z (UTC)
+  OK     Secretos en el historial (gitleaks)  (6 s)
+  OK     Lint y pruebas unitarias (ESLint + Jest)  (24 s)
+  OK     Dependencias (npm audit + Trivy)  (23 s)
+  OK     Analisis estatico (SonarQube Community)  (412 s)
+  OK     Imagen Docker (construccion + Trivy)  (51 s)
+  OK     Analisis dinamico (ZAP con sesion iniciada)  (182 s)
+  OK     Extremo a extremo y accesibilidad (chromium)  (404 s)
+  OK     Extremo a extremo y accesibilidad (webkit)  (48 s)
+  OK     Extremo a extremo y accesibilidad (firefox)  (57 s)

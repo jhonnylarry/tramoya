@@ -1,0 +1,8 @@
+SonarQube Community 26.11.0.134175 - proyecto tramoya - ejecucion de CI 46738175696 (commit a4ad010)
+Puerta de calidad: OK
+Seguridad A   Fiabilidad A   Mantenibilidad A
+Vulnerabilidades 0   Bugs 0   Code smells 0   Security hotspots 0
+Cobertura 83.9 %   Duplicacion 0.0 %   Lineas de codigo 910
+Incidencias abiertas: 0
+
+Iteracion 1 (Docker local, 28-10-2026): seguridad C, fiabilidad C, mantenibilidad A, 3 vulnerabilidades, 9 bugs, cobertura 68,9 %
